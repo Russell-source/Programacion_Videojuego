@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class ProjectVideojuego : MonoBehaviour
@@ -85,6 +86,15 @@ public class ProjectVideojuego : MonoBehaviour
         contadorJuego.text = "Cake: " + cake + " | Chicken: " + chicken +
                              " | Coffe: " + coffe + " | Jam: " + jam +
                              " | Cookie: " + cookie;
+    }
+
+    // Si un enemigo toca al jugador, se reinicia la escena
+    void OnCollisionEnter2D(Collision2D colision)
+    {
+        if (colision.gameObject.CompareTag("Enemy"))
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 
     // Mientras toque algo por debajo, está en el suelo
